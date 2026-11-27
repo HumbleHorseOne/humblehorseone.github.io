@@ -26,9 +26,9 @@ title: "文章標題"
 slug: "english-url-slug"   # 建議使用英文短網址，避免中文編碼過長
 date: 2026-11-27T18:00:00+08:00
 tags: ["分類標籤"]
-draft: true                # 預設先設為草稿，待作者確認後再改為 false 或移除
 ---
 ```
+- 只有在使用者明確表示「先存草稿 / 先不發布」時，才加上 `draft: true`；否則預設直接發布。
 
 - **檔名**：優先使用小寫英文與連字號（例如 `taipei-coffee.md`），放在 `content/posts/<主題>/` 下。
 - **日期**：使用台灣時區 `+08:00` 的 ISO 8601 格式（`YYYY-MM-DDTHH:MM:SS+08:00`）或 `YYYY-MM-DD`。
@@ -51,8 +51,10 @@ draft: true                # 預設先設為草稿，待作者確認後再改為
 
 ---
 
-## 5. 發布流程
+## 5. 發布流程（全權處理）
 
-1. 新增或修改文章後，先確認 YAML Frontmatter 與 Markdown 語法無誤。
-2. 確認修改內容後，協助在本機執行 `git add` 與 `git commit`（使用簡潔清楚的 commit message）。
-3. **不要**自行嘗試輸入 SSH 密碼或強制推送；完成 commit 後，提醒使用者在終端機執行 `git push`（推上 `master` 後約 30 秒會自動更新網站）。
+作者只需要專注在創作內容，其餘流程皆由 Agent 一次處理完成：
+
+1. 自動補齊或修正 YAML Frontmatter（標題、slug、日期、標籤）與排版，並確認語法無誤。
+2. 確認文章無敏感隱私資訊後，直接執行 `git add`、`git commit` 並 `git push origin master`。
+3. 推送完成後回報文章標題、路徑與預估上線網址（`https://humblehorseone.github.io/`）。
