@@ -1,0 +1,5 @@
+{{- if (or hugo.IsProduction (eq site.Params.env "production")) -}}
+  {{- with site.Params.analytics.cloudflare.token -}}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
+  {{- end -}}
+{{- end -}}

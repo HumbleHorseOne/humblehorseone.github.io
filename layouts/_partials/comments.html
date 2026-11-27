@@ -1,0 +1,45 @@
+{{- $g := site.Params.giscus -}}
+{{- if and $g $g.repo $g.repoId $g.categoryId -}}
+<section class="hh-comments" aria-label="文章留言區">
+  <h2 class="hh-comments-title">留言討論</h2>
+  <div id="giscus-container"></div>
+</section>
+<script>
+(function () {
+  var container = document.getElementById('giscus-container');
+  if (!container) return;
+
+  function currentGiscusTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  var script = document.createElement('script');
+  script.src = 'https://giscus.app/client.js';
+  script.async = true;
+  script.crossOrigin = 'anonymous';
+  script.setAttribute('data-repo', '{{ $g.repo }}');
+  script.setAttribute('data-repo-id', '{{ $g.repoId }}');
+  script.setAttribute('data-category', '{{ $g.category | default "Announcements" }}');
+  script.setAttribute('data-category-id', '{{ $g.categoryId }}');
+  script.setAttribute('data-mapping', '{{ $g.mapping | default "pathname" }}');
+  script.setAttribute('data-strict', '{{ $g.strict | default "0" }}');
+  script.setAttribute('data-reactions-enabled', '{{ $g.reactionsEnabled | default "1" }}');
+  script.setAttribute('data-emit-metadata', '{{ $g.emitMetadata | default "0" }}');
+  script.setAttribute('data-input-position', '{{ $g.inputPosition | default "top" }}');
+  script.setAttribute('data-theme', currentGiscusTheme());
+  script.setAttribute('data-lang', '{{ $g.lang | default "zh-TW" }}');
+  script.setAttribute('data-loading', 'lazy');
+  container.appendChild(script);
+
+  var observer = new MutationObserver(function () {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: currentGiscusTheme() } } },
+      'https://giscus.app'
+    );
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
+{{- end -}}

@@ -12,7 +12,8 @@
   - `content/_index.md`：首頁標題與副標題。
   - `layouts/home.html`、`site_assets/css/extended/home.css`：個人網站首頁版型與樣式（自動列出全部文章與標籤篩選）。
   - `content/posts/`：所有正式文章放這裡，可依主題建立子資料夾（例如 `real-world/`、`food/`、`books/`）。
-  - `content/archives.md`、`content/search.md`：歸檔與搜尋功能頁，勿隨意刪除。
+  - `content/archives.md`、`content/search.md`、`content/contact.md`：歸檔、搜尋與聯絡表單功能頁，勿隨意刪除。
+  - `layouts/_partials/comments.html`、`layouts/_partials/extend_head.html`：Giscus 留言區與 Cloudflare Analytics 掛載點（在 `hugo.toml` 填入 ID 即啟用）。
   - `.github/workflows/deploy.yml`：推送至 `master` 後自動建置並部署到 `gh-pages` 分支。
 - **保留資料**：不要刪除或修改 `.Archive/`、`.db/`、`.posts_info.json` 等 Obsidian / iOS 同步產生的隱藏檔。
 

@@ -13,12 +13,17 @@ enableRobotsTXT = true
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
+[services]
+  [services.googleAnalytics]
+    id = "" # 填入 Google Analytics 4 評估 ID（例如 "G-XXXXXXXXXX"）即可啟用
+
 [params]
   author = "謙虛的馬"
   description = "謙虛的馬（HumbleHorseOne）個人網站 — 記錄對現實世界、時間、社會現象與人生日常的觀察筆記。"
   keywords = ["謙虛的馬", "HumbleHorseOne", "個人部落格", "觀察筆記", "人生隨筆"]
   images = ["/og-cover.png"]
   defaultTheme = "light"
+  comments = true
   ShowReadingTime = true
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
@@ -42,6 +47,24 @@ enableRobotsTXT = true
 
   [params.analytics.google]
     SiteVerificationTag = "uxACMC0KXnM3bmhBuHbJA8zbX59JGjYuhzjQPD3rjWM"
+
+  [params.analytics.cloudflare]
+    token = "" # 或填入 Cloudflare Web Analytics Token 即可啟用
+
+  [params.giscus]
+    repo = "HumbleHorseOne/humblehorseone.github.io"
+    repoId = "MDEwOlJlcG9zaXRvcnkyODYwNzk1NTY="
+    category = "Announcements"
+    categoryId = "" # 開啟 repo Discussions 並安裝 Giscus App 後，從 https://giscus.app/zh-TW 取得填入
+    mapping = "pathname"
+    strict = "0"
+    reactionsEnabled = "1"
+    emitMetadata = "0"
+    inputPosition = "top"
+    lang = "zh-TW"
+
+  [params.contact]
+    formspreeId = "" # 到 https://formspree.io 建立表單後填入 ID（例如 "xabcdefg"）即可啟用
 
   [params.fuseOpts]
     isCaseSensitive = false
@@ -80,3 +103,9 @@ enableRobotsTXT = true
   name = "搜尋"
   url = "/search/"
   weight = 40
+
+[[menu.main]]
+  identifier = "contact"
+  name = "聯絡"
+  url = "/contact/"
+  weight = 50

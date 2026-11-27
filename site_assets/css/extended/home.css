@@ -257,6 +257,186 @@ body {
   color: var(--hh-accent);
 }
 
+/* Comments (Giscus) */
+.hh-comments {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.hh-comments-title {
+  font-size: 1.15rem;
+  margin: 0 0 1.1rem;
+  color: var(--primary);
+}
+
+/* Contact Page */
+.hh-contact-card {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.85rem;
+  box-shadow: var(--hh-shadow);
+}
+
+.hh-contact-intro {
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--secondary);
+  margin-bottom: 1.5rem;
+}
+
+.hh-contact-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.hh-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.hh-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hh-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.hh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.hh-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hh-optional,
+.hh-required {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+}
+
+.hh-optional {
+  color: var(--secondary);
+  background: var(--code-bg);
+}
+
+.hh-required {
+  color: var(--hh-accent);
+  background: var(--hh-accent-soft);
+}
+
+.hh-field input,
+.hh-field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--primary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.68rem 0.85rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.hh-field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.hh-field input:focus,
+.hh-field textarea:focus {
+  outline: none;
+  border-color: var(--hh-accent);
+  box-shadow: 0 0 0 3px var(--hh-accent-soft);
+}
+
+.hh-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.hh-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.62rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--hh-accent);
+  background: var(--hh-accent);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+:root[data-theme="dark"] .hh-submit-btn {
+  color: #10201b;
+}
+
+.hh-submit-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.hh-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hh-form-hint {
+  font-size: 0.84rem;
+  color: var(--secondary);
+}
+
+.hh-form-status {
+  margin: 0.25rem 0 0;
+  padding: 0.7rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.hh-form-status.is-success {
+  color: var(--hh-accent);
+  background: var(--hh-accent-soft);
+  border: 1px solid var(--hh-accent-border);
+}
+
+.hh-form-status.is-error {
+  color: #b42318;
+  background: rgba(180, 35, 24, 0.08);
+  border: 1px solid rgba(180, 35, 24, 0.25);
+}
+
+:root[data-theme="dark"] .hh-form-status.is-error {
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
 @media (max-width: 640px) {
   .hh-post-card {
     padding: 1.1rem 1.15rem;
@@ -265,5 +445,13 @@ body {
   .hh-post-tags {
     margin-left: 0;
     width: 100%;
+  }
+
+  .hh-contact-card {
+    padding: 1.35rem 1.15rem;
+  }
+
+  .hh-field-grid {
+    grid-template-columns: 1fr;
   }
 }
