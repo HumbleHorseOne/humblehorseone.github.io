@@ -22,10 +22,7 @@ enableRobotsTXT = true
   TocOpen = false
   DateFormat = "2006-01-02"
   mainSections = ["posts"]
-
-  [params.homeInfoParams]
-    Title = "HumbleHorseOne"
-    Content = "隨筆、觀察與生活記錄。"
+  disableSpecial1stPost = true
 
   [params.fuseOpts]
     isCaseSensitive = false

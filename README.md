@@ -31,6 +31,7 @@ git push
 
 推送後約 30 秒，網站就會自動更新上線。
 
-## 修改網站標題或簡介
+## 修改首頁說明或網站標題
 
-直接編輯根目錄的 `hugo.toml` 裡的 `title` 與 `[params.homeInfoParams]` 即可。
+- 修改首頁簡介：直接編輯 `content/_index.md`。
+- 修改網站名稱或選單：編輯根目錄的 `hugo.toml`。
