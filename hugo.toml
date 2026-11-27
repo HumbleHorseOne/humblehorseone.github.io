@@ -40,6 +40,9 @@ enableRobotsTXT = true
     apple_touch_icon = "/apple-touch-icon.png"
     safari_pinned_tab = "/favicon.svg"
 
+  [params.analytics.google]
+    SiteVerificationTag = "uxACMC0KXnM3bmhBuHbJA8zbX59JGjYuhzjQPD3rjWM"
+
   [params.fuseOpts]
     isCaseSensitive = false
     shouldSort = true
