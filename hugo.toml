@@ -3,6 +3,7 @@ languageCode = "zh-tw"
 defaultContentLanguage = "zh-tw"
 title = "HumbleHorseOne"
 theme = "PaperMod"
+assetDir = "site_assets"
 hasCJKLanguage = true
 enableRobotsTXT = true
 

@@ -8,9 +8,9 @@
 
 - **架構**：Hugo + PaperMod（主題僅於 GitHub Actions 建置時下載，**不要**在本機 repo 內安裝 `themes/`、`node_modules/` 或其他大型框架檔案，以保持 iCloud / Obsidian 資料夾乾淨）。
 - **核心檔案**：
-  - `hugo.toml`：網站標題、選單與 PaperMod 設定。
-  - `content/_index.md`：首頁標題、副標題與個人簡介（單一 Markdown 檔）。
-  - `layouts/home.html`、`assets/css/extended/home.css`：個人網站首頁版型與樣式（自動列出全部文章與標籤篩選）。
+  - `hugo.toml`：網站標題、選單與 PaperMod 設定（`assetDir = "site_assets"`）。
+  - `content/_index.md`：首頁標題與副標題。
+  - `layouts/home.html`、`site_assets/css/extended/home.css`：個人網站首頁版型與樣式（自動列出全部文章與標籤篩選）。
   - `content/posts/`：所有正式文章放這裡，可依主題建立子資料夾（例如 `real-world/`、`food/`、`books/`）。
   - `content/archives.md`、`content/search.md`：歸檔與搜尋功能頁，勿隨意刪除。
   - `.github/workflows/deploy.yml`：推送至 `master` 後自動建置並部署到 `gh-pages` 分支。
@@ -58,5 +58,5 @@ tags: ["分類標籤"]
 作者只需要專注在創作內容，其餘流程皆由 Agent 一次處理完成：
 
 1. 自動補齊或修正 YAML Frontmatter（標題、slug、日期、標籤）與排版，並確認語法無誤。
-2. 確認文章無敏感隱私資訊後，直接執行 `git add`、`git commit` 並 `git push origin master`。
+2. 確認文章無敏感隱私資訊後，先 `git pull --rebase origin master`，再執行 `git add`、`git commit` 並 `git push origin master`。
 3. 推送完成後回報文章標題、路徑與預估上線網址（`https://humblehorseone.github.io/`）。
