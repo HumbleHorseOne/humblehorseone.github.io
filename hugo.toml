@@ -15,7 +15,7 @@ enableRobotsTXT = true
 
 [params]
   description = "HumbleHorseOne 個人網站 — 記錄對現實世界、時間、社會現象與日常閱讀的觀察筆記。"
-  defaultTheme = "auto"
+  defaultTheme = "light"
   ShowReadingTime = true
   ShowPostNavLinks = true
   ShowBreadCrumbs = true

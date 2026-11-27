@@ -4,6 +4,7 @@ slug: "time-observer"
 date: 2023-03-04T13:06:25+08:00
 mdate: 2023-10-14 12:56:23
 tags: ["real-world"]
+draft: true
 ---
 
 這篇我們來討論時間旅人, 或著說時間觀察者, 更簡單的說未來人

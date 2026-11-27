@@ -3,6 +3,7 @@ title: "war"
 date: 2023-10-14T12:06:00+08:00
 mdate: 2023-10-14 13:01:51
 tags: ["real-world"]
+draft: true
 ---
 
 ## Reference
