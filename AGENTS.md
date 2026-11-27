@@ -27,6 +27,7 @@
 title: "文章標題"
 slug: "english-url-slug"   # 建議使用英文短網址，避免中文編碼過長
 date: 2026-11-27T18:00:00+08:00
+description: "一句話文章摘要（約 60-120 字，用於 Google 搜尋結果與社群分享預覽）"
 tags: ["分類標籤"]
 ---
 ```
@@ -57,6 +58,6 @@ tags: ["分類標籤"]
 
 作者只需要專注在創作內容，其餘流程皆由 Agent 一次處理完成：
 
-1. 自動補齊或修正 YAML Frontmatter（標題、slug、日期、標籤）與排版，並確認語法無誤。
+1. 自動補齊或修正 YAML Frontmatter（標題、slug、日期、SEO `description` 摘要、標籤）與排版，並確認語法無誤。
 2. 確認文章無敏感隱私資訊後，先 `git pull --rebase origin master`，再執行 `git add`、`git commit` 並 `git push origin master`。
 3. 推送完成後回報文章標題、路徑與預估上線網址（`https://humblehorseone.github.io/`）。

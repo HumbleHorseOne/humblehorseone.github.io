@@ -8,6 +8,7 @@ on:
       - "content/**"
       - "layouts/**"
       - "site_assets/**"
+      - "static/**"
       - "hugo.toml"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
@@ -73,10 +74,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          rm -rf .nojekyll 404.html index.html index.json index.xml robots.txt sitemap.xml archives categories posts search tags assets
+          rm -rf .nojekyll 404.html index.html index.json index.xml robots.txt sitemap.xml favicon.ico favicon.svg favicon-16x16.png favicon-32x32.png apple-touch-icon.png og-cover.png archives categories posts search tags assets
           cp -R public/. .
 
-          git add .nojekyll 404.html index.html index.json index.xml robots.txt sitemap.xml archives categories posts search tags assets
+          git add .nojekyll 404.html index.html index.json index.xml robots.txt sitemap.xml favicon.ico favicon.svg favicon-16x16.png favicon-32x32.png apple-touch-icon.png og-cover.png archives categories posts search tags assets
           if ! git diff --cached --quiet; then
             git commit -m "Build site [skip ci]"
             if [ -n "$PERSONAL_TOKEN" ] && git push "https://x-access-token:${PERSONAL_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:master; then

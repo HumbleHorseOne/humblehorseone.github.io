@@ -14,7 +14,10 @@ enableRobotsTXT = true
   home = ["HTML", "RSS", "JSON"]
 
 [params]
-  description = "HumbleHorseOne 個人網站 — 記錄對現實世界、時間、社會現象與日常閱讀的觀察筆記。"
+  author = "謙虛的馬"
+  description = "謙虛的馬（HumbleHorseOne）個人網站 — 記錄對現實世界、時間、社會現象與人生日常的觀察筆記。"
+  keywords = ["謙虛的馬", "HumbleHorseOne", "個人部落格", "觀察筆記", "人生隨筆"]
+  images = ["/og-cover.png"]
   defaultTheme = "light"
   ShowReadingTime = true
   ShowPostNavLinks = true
@@ -29,6 +32,13 @@ enableRobotsTXT = true
 
   [params.label]
     text = "HumbleHorseOne"
+
+  [params.assets]
+    favicon = "/favicon.ico"
+    favicon16x16 = "/favicon-16x16.png"
+    favicon32x32 = "/favicon-32x32.png"
+    apple_touch_icon = "/apple-touch-icon.png"
+    safari_pinned_tab = "/favicon.svg"
 
   [params.fuseOpts]
     isCaseSensitive = false
