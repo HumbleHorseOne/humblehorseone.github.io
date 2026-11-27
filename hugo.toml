@@ -7,12 +7,13 @@ hasCJKLanguage = true
 enableRobotsTXT = true
 
 [pagination]
-  pagerSize = 10
+  pagerSize = 12
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
 [params]
+  description = "HumbleHorseOne 個人網站 — 記錄對現實世界、時間、社會現象與日常閱讀的觀察筆記。"
   defaultTheme = "auto"
   ShowReadingTime = true
   ShowPostNavLinks = true
@@ -20,9 +21,13 @@ enableRobotsTXT = true
   ShowCodeCopyButtons = true
   ShowToc = true
   TocOpen = false
+  ShowRssButtonInSectionTermList = true
   DateFormat = "2006-01-02"
   mainSections = ["posts"]
   disableSpecial1stPost = true
+
+  [params.label]
+    text = "HumbleHorseOne"
 
   [params.fuseOpts]
     isCaseSensitive = false
@@ -30,7 +35,7 @@ enableRobotsTXT = true
     location = 0
     distance = 1000
     threshold = 0.4
-    minMatchCharLength = 0
+    minMatchCharLength = 1
     keys = ["title", "permalink", "summary", "content"]
 
 [markup]
@@ -39,19 +44,25 @@ enableRobotsTXT = true
       unsafe = true
 
 [[menu.main]]
+  identifier = "posts"
+  name = "文章"
+  url = "/posts/"
+  weight = 10
+
+[[menu.main]]
   identifier = "archives"
   name = "歸檔"
   url = "/archives/"
-  weight = 10
+  weight = 20
 
 [[menu.main]]
   identifier = "tags"
   name = "標籤"
   url = "/tags/"
-  weight = 20
+  weight = 30
 
 [[menu.main]]
   identifier = "search"
   name = "搜尋"
   url = "/search/"
-  weight = 30
+  weight = 40

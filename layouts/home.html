@@ -1,0 +1,188 @@
+{{- define "main" }}
+
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+{{- $pages = $pages.ByDate.Reverse }}
+{{- $tags := site.Taxonomies.tags.ByCount }}
+{{- $postCount := len $pages }}
+{{- $tagCount := len $tags }}
+
+<section class="hh-hero">
+  <div class="hh-hero-eyebrow">H2O · PERSONAL SITE</div>
+  <h1 class="hh-hero-title">{{ .Title | default site.Title }}</h1>
+  {{- with .Params.subtitle }}
+  <p class="hh-hero-subtitle">{{ . }}</p>
+  {{- end }}
+  {{- if .Content }}
+  <div class="hh-hero-bio md-content">
+    {{ .Content }}
+  </div>
+  {{- end }}
+
+  <div class="hh-hero-footer">
+    <div class="hh-hero-stats" aria-label="網站統計">
+      <span class="hh-stat"><strong>{{ $postCount }}</strong> 篇文章</span>
+      {{- if gt $tagCount 0 }}
+      <span class="hh-stat-sep" aria-hidden="true">·</span>
+      <span class="hh-stat"><strong>{{ $tagCount }}</strong> 個主題標籤</span>
+      {{- end }}
+      {{- if gt $postCount 0 }}
+      {{- with (index $pages 0) }}
+      <span class="hh-stat-sep" aria-hidden="true">·</span>
+      <span class="hh-stat">最近更新 {{ .Date.Format (default "2006-01-02" site.Params.DateFormat) }}</span>
+      {{- end }}
+      {{- end }}
+    </div>
+
+    <div class="hh-hero-actions">
+      <a class="hh-btn hh-btn-primary" href="#all-posts">瀏覽所有文章</a>
+      <a class="hh-btn" href="{{ "/archives/" | relURL }}">時間歸檔</a>
+      <a class="hh-btn" href="{{ "/search/" | relURL }}">站內搜尋</a>
+    </div>
+  </div>
+</section>
+
+<section id="all-posts" class="hh-directory" aria-labelledby="all-posts-heading">
+  <div class="hh-section-head">
+    <div>
+      <h2 id="all-posts-heading" class="hh-section-title">所有文章</h2>
+      <p class="hh-section-desc">完整收錄站內全部 {{ $postCount }} 篇文章，依發布時間由新到舊排列。</p>
+    </div>
+    <span class="hh-count-badge" id="hh-visible-count">顯示 {{ $postCount }} / {{ $postCount }} 篇</span>
+  </div>
+
+  {{- if gt $tagCount 0 }}
+  <div class="hh-filter-bar" role="tablist" aria-label="依標籤篩選文章">
+    <button type="button" class="hh-filter-pill is-active" data-filter="all" aria-pressed="true">
+      全部 <span class="hh-pill-count">{{ $postCount }}</span>
+    </button>
+    {{- range $tags }}
+    {{- $tagName := .Name }}
+    {{- $tagItemCount := .Count }}
+    {{- $tagLabel := $tagName }}
+    {{- with site.GetPage (printf "/tags/%s" $tagName) }}
+      {{- $tagLabel = .LinkTitle }}
+    {{- end }}
+    <button type="button" class="hh-filter-pill" data-filter="{{ $tagName | urlize }}" aria-pressed="false">
+      #{{ $tagLabel }} <span class="hh-pill-count">{{ $tagItemCount }}</span>
+    </button>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- if gt $postCount 0 }}
+  <div class="hh-post-list" id="hh-post-list">
+    {{- range $pages }}
+    {{- $postTagSlugs := slice }}
+    {{- range .Params.tags }}
+      {{- $postTagSlugs = $postTagSlugs | append (. | urlize) }}
+    {{- end }}
+    {{- $summary := "" }}
+    {{- if .Description }}
+      {{- $summary = .Description }}
+    {{- else }}
+      {{- $summary = .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 140 }}
+    {{- end }}
+    <article class="hh-post-card" data-tags="{{ delimit $postTagSlugs "," }}">
+      <div class="hh-post-meta-row">
+        <time class="hh-post-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+          {{ .Date.Format (default "2006-01-02" site.Params.DateFormat) }}
+        </time>
+        {{- if (.Param "ShowReadingTime") }}
+        <span class="hh-meta-dot" aria-hidden="true">·</span>
+        <span class="hh-post-readtime">{{ i18n "read_time" .ReadingTime | default (printf "%d 分鐘" .ReadingTime) }}</span>
+        {{- end }}
+        {{- with .Params.tags }}
+        <div class="hh-post-tags">
+          {{- range . }}
+          <span class="hh-tag-chip">#{{ . }}</span>
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+
+      <h3 class="hh-post-title">
+        <span>{{ .Title }}</span>
+        {{- if .Draft }}
+        <span class="hh-draft-badge">草稿</span>
+        {{- end }}
+        <span class="hh-post-arrow" aria-hidden="true">→</span>
+      </h3>
+
+      {{- if $summary }}
+      <p class="hh-post-summary">{{ $summary }}</p>
+      {{- end }}
+
+      <a class="entry-link" aria-label="閱讀文章：{{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+    </article>
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="hh-empty-state">
+    目前還沒有公開文章，敬請期待。
+  </div>
+  {{- end }}
+</section>
+
+<section class="hh-quick-nav" aria-label="站內導覽">
+  <a class="hh-nav-card" href="{{ "/archives/" | relURL }}">
+    <span class="hh-nav-card-label">Archives</span>
+    <strong class="hh-nav-card-title">時間軸歸檔</strong>
+    <span class="hh-nav-card-desc">依年份與月份快速回顧所有文章</span>
+  </a>
+  <a class="hh-nav-card" href="{{ "/tags/" | relURL }}">
+    <span class="hh-nav-card-label">Topics</span>
+    <strong class="hh-nav-card-title">所有主題標籤</strong>
+    <span class="hh-nav-card-desc">從不同關鍵主題探索相關筆記</span>
+  </a>
+  <a class="hh-nav-card" href="{{ "/search/" | relURL }}">
+    <span class="hh-nav-card-label">Search</span>
+    <strong class="hh-nav-card-title">全文關鍵字搜尋</strong>
+    <span class="hh-nav-card-desc">輸入關鍵字即時查找文章內容</span>
+  </a>
+  {{- with .OutputFormats.Get "rss" }}
+  <a class="hh-nav-card" href="{{ .RelPermalink }}">
+    <span class="hh-nav-card-label">Subscribe</span>
+    <strong class="hh-nav-card-title">RSS 訂閱</strong>
+    <span class="hh-nav-card-desc">用閱讀器追蹤最新發布的文章</span>
+  </a>
+  {{- end }}
+</section>
+
+{{- if gt $tagCount 0 }}
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.hh-filter-pill');
+  var cards = document.querySelectorAll('#hh-post-list .hh-post-card');
+  var counter = document.getElementById('hh-visible-count');
+  var total = cards.length;
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      var visible = 0;
+      cards.forEach(function (card) {
+        var raw = card.getAttribute('data-tags') || '';
+        var tags = raw ? raw.split(',') : [];
+        var match = target === 'all' || tags.indexOf(target) !== -1;
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+
+      if (counter) {
+        counter.textContent = '顯示 ' + visible + ' / ' + total + ' 篇';
+      }
+    });
+  });
+})();
+</script>
+{{- end }}
+
+{{- end }}

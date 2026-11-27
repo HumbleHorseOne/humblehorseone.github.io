@@ -9,7 +9,8 @@
 - **架構**：Hugo + PaperMod（主題僅於 GitHub Actions 建置時下載，**不要**在本機 repo 內安裝 `themes/`、`node_modules/` 或其他大型框架檔案，以保持 iCloud / Obsidian 資料夾乾淨）。
 - **核心檔案**：
   - `hugo.toml`：網站標題、選單與 PaperMod 設定。
-  - `content/_index.md`：首頁說明與簡介（單一 Markdown 檔）。
+  - `content/_index.md`：首頁標題、副標題與個人簡介（單一 Markdown 檔）。
+  - `layouts/home.html`、`assets/css/extended/home.css`：個人網站首頁版型與樣式（自動列出全部文章與標籤篩選）。
   - `content/posts/`：所有正式文章放這裡，可依主題建立子資料夾（例如 `real-world/`、`food/`、`books/`）。
   - `content/archives.md`、`content/search.md`：歸檔與搜尋功能頁，勿隨意刪除。
   - `.github/workflows/deploy.yml`：推送至 `master` 後自動建置並部署到 `gh-pages` 分支。
