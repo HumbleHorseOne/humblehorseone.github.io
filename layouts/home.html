@@ -7,54 +7,29 @@
 {{- $postCount := len $pages }}
 {{- $tagCount := len $tags }}
 
-<section class="hh-hero">
-  <div class="hh-hero-eyebrow">H2O · PERSONAL SITE</div>
-  <h1 class="hh-hero-title">{{ .Title | default site.Title }}</h1>
-  {{- with .Params.subtitle }}
-  <p class="hh-hero-subtitle">{{ . }}</p>
-  {{- end }}
-  {{- if .Content }}
-  <div class="hh-hero-bio md-content">
-    {{ .Content }}
+<header class="hh-header">
+  <div class="hh-header-main">
+    <h1 class="hh-site-title">{{ .Title | default site.Title }}</h1>
+    {{- with .Params.subtitle }}
+    <p class="hh-site-subtitle">{{ . }}</p>
+    {{- end }}
   </div>
-  {{- end }}
-
-  <div class="hh-hero-footer">
-    <div class="hh-hero-stats" aria-label="網站統計">
-      <span class="hh-stat"><strong>{{ $postCount }}</strong> 篇文章</span>
-      {{- if gt $tagCount 0 }}
-      <span class="hh-stat-sep" aria-hidden="true">·</span>
-      <span class="hh-stat"><strong>{{ $tagCount }}</strong> 個主題標籤</span>
-      {{- end }}
-      {{- if gt $postCount 0 }}
-      {{- with (index $pages 0) }}
-      <span class="hh-stat-sep" aria-hidden="true">·</span>
-      <span class="hh-stat">最近更新 {{ .Date.Format (default "2006-01-02" site.Params.DateFormat) }}</span>
-      {{- end }}
-      {{- end }}
-    </div>
-
-    <div class="hh-hero-actions">
-      <a class="hh-btn hh-btn-primary" href="#all-posts">瀏覽所有文章</a>
-      <a class="hh-btn" href="{{ "/archives/" | relURL }}">時間歸檔</a>
-      <a class="hh-btn" href="{{ "/search/" | relURL }}">站內搜尋</a>
-    </div>
+  <div class="hh-header-meta">
+    <span class="hh-count-badge" id="hh-visible-count">共 {{ $postCount }} 篇文章</span>
+    {{- if gt $postCount 0 }}
+    {{- with (index $pages 0) }}
+    <span class="hh-meta-dot" aria-hidden="true">·</span>
+    <span class="hh-updated">更新於 {{ .Date.Format (default "2006-01-02" site.Params.DateFormat) }}</span>
+    {{- end }}
+    {{- end }}
   </div>
-</section>
+</header>
 
-<section id="all-posts" class="hh-directory" aria-labelledby="all-posts-heading">
-  <div class="hh-section-head">
-    <div>
-      <h2 id="all-posts-heading" class="hh-section-title">所有文章</h2>
-      <p class="hh-section-desc">完整收錄站內全部 {{ $postCount }} 篇文章，依發布時間由新到舊排列。</p>
-    </div>
-    <span class="hh-count-badge" id="hh-visible-count">顯示 {{ $postCount }} / {{ $postCount }} 篇</span>
-  </div>
-
+<section id="all-posts" class="hh-directory" aria-label="所有文章">
   {{- if gt $tagCount 0 }}
   <div class="hh-filter-bar" role="tablist" aria-label="依標籤篩選文章">
     <button type="button" class="hh-filter-pill is-active" data-filter="all" aria-pressed="true">
-      全部 <span class="hh-pill-count">{{ $postCount }}</span>
+      全部文章 <span class="hh-pill-count">{{ $postCount }}</span>
     </button>
     {{- range $tags }}
     {{- $tagName := .Name }}
@@ -101,13 +76,13 @@
         {{- end }}
       </div>
 
-      <h3 class="hh-post-title">
+      <h2 class="hh-post-title">
         <span>{{ .Title }}</span>
         {{- if .Draft }}
         <span class="hh-draft-badge">草稿</span>
         {{- end }}
         <span class="hh-post-arrow" aria-hidden="true">→</span>
-      </h3>
+      </h2>
 
       {{- if $summary }}
       <p class="hh-post-summary">{{ $summary }}</p>
@@ -119,35 +94,22 @@
   </div>
   {{- else }}
   <div class="hh-empty-state">
-    目前還沒有公開文章，敬請期待。
+    目前還沒有公開文章。
   </div>
   {{- end }}
 </section>
 
-<section class="hh-quick-nav" aria-label="站內導覽">
-  <a class="hh-nav-card" href="{{ "/archives/" | relURL }}">
-    <span class="hh-nav-card-label">Archives</span>
-    <strong class="hh-nav-card-title">時間軸歸檔</strong>
-    <span class="hh-nav-card-desc">依年份與月份快速回顧所有文章</span>
-  </a>
-  <a class="hh-nav-card" href="{{ "/tags/" | relURL }}">
-    <span class="hh-nav-card-label">Topics</span>
-    <strong class="hh-nav-card-title">所有主題標籤</strong>
-    <span class="hh-nav-card-desc">從不同關鍵主題探索相關筆記</span>
-  </a>
-  <a class="hh-nav-card" href="{{ "/search/" | relURL }}">
-    <span class="hh-nav-card-label">Search</span>
-    <strong class="hh-nav-card-title">全文關鍵字搜尋</strong>
-    <span class="hh-nav-card-desc">輸入關鍵字即時查找文章內容</span>
-  </a>
+<nav class="hh-quick-links" aria-label="其他瀏覽方式">
+  <a href="{{ "/archives/" | relURL }}">時間軸歸檔</a>
+  <span aria-hidden="true">·</span>
+  <a href="{{ "/tags/" | relURL }}">所有標籤</a>
+  <span aria-hidden="true">·</span>
+  <a href="{{ "/search/" | relURL }}">站內搜尋</a>
   {{- with .OutputFormats.Get "rss" }}
-  <a class="hh-nav-card" href="{{ .RelPermalink }}">
-    <span class="hh-nav-card-label">Subscribe</span>
-    <strong class="hh-nav-card-title">RSS 訂閱</strong>
-    <span class="hh-nav-card-desc">用閱讀器追蹤最新發布的文章</span>
-  </a>
+  <span aria-hidden="true">·</span>
+  <a href="{{ .RelPermalink }}">RSS</a>
   {{- end }}
-</section>
+</nav>
 
 {{- if gt $tagCount 0 }}
 <script>
@@ -177,7 +139,9 @@
       });
 
       if (counter) {
-        counter.textContent = '顯示 ' + visible + ' / ' + total + ' 篇';
+        counter.textContent = target === 'all'
+          ? '共 ' + total + ' 篇文章'
+          : '顯示 ' + visible + ' / ' + total + ' 篇';
       }
     });
   });
