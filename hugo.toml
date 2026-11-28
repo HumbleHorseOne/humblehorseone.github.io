@@ -15,7 +15,7 @@ enableRobotsTXT = true
 
 [services]
   [services.googleAnalytics]
-    id = "" # 填入 Google Analytics 4 評估 ID（例如 "G-XXXXXXXXXX"）即可啟用
+    id = "G-JL2BSG3FMG"
 
 [params]
   author = "謙虛的馬"
