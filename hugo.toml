@@ -64,7 +64,7 @@ enableRobotsTXT = true
     lang = "zh-TW"
 
   [params.contact]
-    formspreeId = "" # 到 https://formspree.io 建立表單後填入 ID（例如 "xabcdefg"）即可啟用
+    formspreeId = "mljbkgzw"
 
   [params.fuseOpts]
     isCaseSensitive = false
