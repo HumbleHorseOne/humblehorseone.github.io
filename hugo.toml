@@ -55,7 +55,7 @@ enableRobotsTXT = true
     repo = "HumbleHorseOne/humblehorseone.github.io"
     repoId = "MDEwOlJlcG9zaXRvcnkyODYwNzk1NTY="
     category = "Announcements"
-    categoryId = "" # 開啟 repo Discussions 並安裝 Giscus App 後，從 https://giscus.app/zh-TW 取得填入
+    categoryId = "DIC_kwDOEQ06RM4DMJI0"
     mapping = "pathname"
     strict = "0"
     reactionsEnabled = "1"
