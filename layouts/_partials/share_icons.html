@@ -1,0 +1,64 @@
+{{- $url := .Permalink -}}
+{{- $title := .Title -}}
+<div class="hh-share" aria-label="分享這篇文章">
+  <span class="hh-share-label">分享這篇文章</span>
+  <div class="hh-share-buttons">
+    <button type="button" class="hh-share-btn hh-share-native" data-title="{{ $title }}" data-text="{{ .Description }}" data-url="{{ $url }}" hidden>分享…</button>
+    <a class="hh-share-btn" href="https://social-plugins.line.me/lineit/share?url={{ $url }}" target="_blank" rel="noopener noreferrer">LINE</a>
+    <a class="hh-share-btn" href="https://www.threads.net/intent/post?text={{ printf "%s %s" $title $url }}" target="_blank" rel="noopener noreferrer">Threads</a>
+    <a class="hh-share-btn" href="https://www.facebook.com/sharer/sharer.php?u={{ $url }}" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a class="hh-share-btn" href="https://x.com/intent/post?text={{ $title }}&amp;url={{ $url }}" target="_blank" rel="noopener noreferrer">X</a>
+    <button type="button" class="hh-share-btn hh-share-copy" data-url="{{ $url }}">複製連結</button>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript && document.currentScript.previousElementSibling;
+  if (!root) return;
+  var nativeBtn = root.querySelector('.hh-share-native');
+  if (nativeBtn && navigator.share) {
+    nativeBtn.hidden = false;
+    nativeBtn.addEventListener('click', function () {
+      navigator.share({
+        title: nativeBtn.dataset.title,
+        text: nativeBtn.dataset.text,
+        url: nativeBtn.dataset.url
+      }).catch(function () {});
+    });
+  }
+  var copyBtn = root.querySelector('.hh-share-copy');
+  if (copyBtn) {
+    var origLabel = copyBtn.textContent;
+    var timerId = null;
+    copyBtn.addEventListener('click', function () {
+      var url = copyBtn.dataset.url;
+      var done = function () {
+        copyBtn.textContent = '已複製 ✓';
+        if (timerId) clearTimeout(timerId);
+        timerId = setTimeout(function () {
+          copyBtn.textContent = origLabel;
+          timerId = null;
+        }, 2000);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          done();
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>

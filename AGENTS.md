@@ -14,6 +14,8 @@
   - `content/posts/`：所有正式文章放這裡，可依主題建立子資料夾（例如 `real-world/`、`food/`、`books/`）。
   - `content/archives.md`、`content/search.md`、`content/contact.md`：歸檔、搜尋與聯絡表單功能頁，勿隨意刪除。
   - `layouts/_partials/comments.html`、`layouts/_partials/extend_head.html`：Giscus 留言區與 Cloudflare Analytics 掛載點（在 `hugo.toml` 填入 ID 即啟用）。
+  - `layouts/_partials/share_icons.html`、`site_assets/css/extended/share.css`：文章頁底部的社群分享按鈕（LINE、Threads、Facebook、X、複製連結與手機原生分享）。
+  - `.github/scripts/gen_og.py`：CI 建置時自動產生每篇文章的分享預覽圖（`/og/...`）。
   - `.github/workflows/deploy.yml`：推送至 `master` 後自動建置並部署到 `gh-pages` 分支。
 - **保留資料**：不要刪除或修改 `.Archive/`、`.db/`、`.posts_info.json` 等 Obsidian / iOS 同步產生的隱藏檔。
 
@@ -33,6 +35,7 @@ tags: ["分類標籤"]
 ---
 ```
 - 只有在使用者明確表示「先存草稿 / 先不發布」時，才加上 `draft: true`；否則預設直接發布。
+- 可選 `images: ["/path.png"]` 自訂分享預覽圖，未填則會在 CI 建置時自動產生標題圖。
 
 - **檔名**：優先使用小寫英文與連字號（例如 `taipei-coffee.md`），放在 `content/posts/<主題>/` 下。
 - **日期**：使用台灣時區 `+08:00` 的 ISO 8601 格式（`YYYY-MM-DDTHH:MM:SS+08:00`）或 `YYYY-MM-DD`。

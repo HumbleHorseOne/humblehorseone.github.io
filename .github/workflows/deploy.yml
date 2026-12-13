@@ -11,6 +11,7 @@ on:
       - "static/**"
       - "hugo.toml"
       - ".github/workflows/deploy.yml"
+      - ".github/scripts/**"
   workflow_dispatch:
 
 permissions:
@@ -61,6 +62,19 @@ jobs:
                   path.write_text(m.group(1) + new_fm + m.group(3) + text[m.end():], encoding="utf-8")
           EOF
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate per-post OG images
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
+          pip install --quiet pillow
+          python .github/scripts/gen_og.py --content content --out static/og --inject
+
       - name: Build site
         run: |
           hugo --gc --minify
@@ -74,10 +88,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          rm -rf .nojekyll 404.html index.html index.json index.xml robots.txt sitemap.xml favicon.ico favicon.svg favicon-16x16.png favicon-32x32.png apple-touch-icon.png og-cover.png archives categories contact posts search tags assets
+          rm -rf .nojekyll 404.html index.html index.json index.xml robots.txt sitemap.xml favicon.ico favicon.svg favicon-16x16.png favicon-32x32.png apple-touch-icon.png og-cover.png og archives categories contact posts search tags assets
           cp -R public/. .
 
           git add .nojekyll 404.html index.html index.json index.xml robots.txt sitemap.xml favicon.ico favicon.svg favicon-16x16.png favicon-32x32.png apple-touch-icon.png og-cover.png archives categories contact posts search tags assets
+          if [ -d og ]; then git add og; fi
           if ! git diff --cached --quiet; then
             git commit -m "Build site [skip ci]"
             if [ -n "$PERSONAL_TOKEN" ] && git push "https://x-access-token:${PERSONAL_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:master; then

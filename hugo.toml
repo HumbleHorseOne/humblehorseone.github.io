@@ -28,6 +28,7 @@ enableRobotsTXT = true
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
+  ShowShareButtons = true
   ShowToc = true
   TocOpen = false
   ShowRssButtonInSectionTermList = true

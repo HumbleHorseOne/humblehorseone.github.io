@@ -1,0 +1,56 @@
+.hh-share {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.hh-share-label {
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
+
+.hh-share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hh-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  border: 1px solid var(--hh-accent-border);
+  background: var(--entry);
+  color: var(--primary);
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.hh-share-btn:hover {
+  background: var(--hh-accent-soft);
+}
+
+.hh-share-native {
+  background: var(--hh-accent);
+  color: var(--theme);
+  border-color: var(--hh-accent);
+}
+
+.hh-share-native:hover {
+  background: var(--hh-accent);
+  opacity: 0.9;
+}
+
+.hh-share-btn[hidden] {
+  display: none;
+}
